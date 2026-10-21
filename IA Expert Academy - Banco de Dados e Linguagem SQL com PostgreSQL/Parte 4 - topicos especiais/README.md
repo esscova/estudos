@@ -7,11 +7,12 @@ Exercícios referente ao curso [Banco de Dados e Linguagem SQL com PostgreSQL](h
 | Exercício | Arquivo | Tema |
 |---|---|---|
 | 20 | `20_funcoes.sql` | Funções (CREATE FUNCTION) |
+| 21 | `21_stored-procedures.sql` | Stored procedures (CREATE PROCEDURE, CALL) |
 
 ## Exercícios
 
 <details>
-<summary>20</summary>
+<summary>20 ...</summary>
 
 ### 20. Funções
 
@@ -30,5 +31,22 @@ Até aqui, toda lógica de formatação ou de busca precisava ser repetida em ca
 - 20.3. Crie uma função que receba como parâmetro o ID do pedido e retorne o valor total deste pedido.
 
 - 20.4. Crie uma função chamada "maior", que quando executada retorne o pedido com o maior valor.
+
+### 21. Stored procedures
+
+Até aqui, para executar uma rotina armazenada no banco foi usada uma função, chamada dentro de um `SELECT`. Neste exercício, as rotinas passam a ser stored procedures (procedimentos armazenados): blocos de comandos com nome, que recebem parâmetros e são executados por uma chamada própria, sem precisar de `SELECT`. Servem para encapsular operações de escrita (inserir, atualizar, excluir) em um único comando reutilizável.
+
+- 21.1. Exemplo guiado em aula: criar uma procedure de inserção na tabela `bairro`.
+    - 21.1.1. Crie uma stored procedure chamada `insere_bairro`, que receba como parâmetro o nome do bairro (até 30 caracteres) e insira um novo bairro na tabela. O ID não deve ser informado, pois é gerado pela sequence.
+    - 21.1.2. Execute a procedure informando o nome "Teste procedure".
+    - 21.1.3. Consulte a tabela `bairro` e confira se o registro foi inserido com o ID gerado.
+
+- 21.2. Crie uma stored procedure que receba como parâmetro o ID do produto e o percentual de aumento, e reajuste o preço somente deste produto de acordo com o valor passado como parâmetro.
+    - 21.2.1. Execute a procedure para um produto, informando um percentual de aumento.
+    - 21.2.2. Consulte a tabela `produto` e confira se somente o produto informado foi reajustado.
+
+- 21.3. Crie uma stored procedure que receba como parâmetro o ID do produto e exclua da base de dados somente o produto com o ID correspondente.
+    - 21.3.1. Execute a procedure para um produto de teste.
+    - 21.3.2. Consulte a tabela `produto` e confira se somente o produto informado foi excluído.
 
 </details>
