@@ -8,6 +8,7 @@ Exercícios referente ao curso [Banco de Dados e Linguagem SQL com PostgreSQL](h
 |---|---|---|
 | 20 | `20_funcoes.sql` | Funções (CREATE FUNCTION) |
 | 21 | `21_stored-procedures.sql` | Stored procedures (CREATE PROCEDURE, CALL) |
+| 22 | `22_exercicios-triggers.sql` | Triggers (função de trigger, NEW/OLD, auditoria) |
 
 ## Exercícios
 
@@ -48,5 +49,29 @@ Até aqui, para executar uma rotina armazenada no banco foi usada uma função, 
 - 21.3. Crie uma stored procedure que receba como parâmetro o ID do produto e exclua da base de dados somente o produto com o ID correspondente.
     - 21.3.1. Execute a procedure para um produto de teste.
     - 21.3.2. Consulte a tabela `produto` e confira se somente o produto informado foi excluído.
+
+### 22. Triggers
+ 
+Até aqui, procedimentos eram executados com `CALL` e funções com `SELECT`, sempre por chamada explícita. Neste exercício, uma trigger (gatilho) vincula uma função a uma tabela e a executa automaticamente quando ocorre um evento, como a inserção ou a exclusão de registros. A função associada não recebe parâmetros e deve ter o tipo de retorno `trigger`. Dentro dela, `new` representa o registro novo e `old`, o registro antigo.
+ 
+- 22.1. Exemplo guiado em aula: auditoria das inserções na tabela `bairro`.
+    - 22.1.1. Crie a tabela `bairro_auditoria`, sem chave primária, com `idbairro` (inteiro, obrigatório) e `data_criacao` (data e hora, obrigatória).
+    - 22.1.2. Crie a função `bairro_log`, sem parâmetros e com retorno do tipo `trigger`, que insere em `bairro_auditoria` o ID do bairro recém-inserido e a data e hora atuais.
+    - 22.1.3. Crie a trigger `log_bairro_trigger` na tabela `bairro`, executada após cada inserção, linha a linha, chamando a função `bairro_log`.
+    - 22.1.4. Teste inserindo três bairros com a procedure do exercício 21 (com nomes que ainda não existam na tabela) e confira os registros gerados em `bairro_auditoria`.
+- 22.2. Crie a tabela `pedidos_apagados`, para guardar o histórico dos pedidos excluídos, sem chave primária e sem chaves estrangeiras, com:
+    - `idpedido` (obrigatório)
+    - `idcliente` (obrigatório)
+    - `idtransportadora` (opcional)
+    - `idvendedor` (obrigatório)
+    - `data_pedido` (obrigatória)
+    - `valor` (obrigatório)
+    - `data_apagado`: data e hora da exclusão (obrigatória)
+    Os campos que vêm de `pedido` devem ter o mesmo tipo do campo correspondente naquela tabela.
+- 22.3. Faça uma trigger que, quando um pedido for apagado, copie todos os seus dados para a tabela `pedidos_apagados`.
+    - 22.3.1. Crie a função `pedido_log`, sem parâmetros e com retorno do tipo `trigger`, que copia os dados do pedido apagado para `pedidos_apagados`, registrando também a data e hora da exclusão.
+    - 22.3.2. Crie a trigger `log_pedido_trigger` na tabela `pedido`, executada a cada exclusão, linha a linha, chamando a função `pedido_log`.
+    - 22.3.3. Teste localizando um pedido que não tenha itens em `pedido_produto`, apague-o e confira o registro em `pedidos_apagados`. Se nenhum pedido estiver nessa condição, insira um pedido de teste antes.
+
 
 </details>
