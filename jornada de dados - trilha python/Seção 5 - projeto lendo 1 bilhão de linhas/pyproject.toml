@@ -1,0 +1,16 @@
+
+[project]
+name = "projeto-1-jornada-de-dados"
+version = "0.1.0"
+description = "Benchmark de processamento de 1 bilhão de linhas"
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = [
+    "pandas",
+    "polars",
+    "duckdb",
+    "loguru>=0.7.3",
+]
+
+[tool.uv]
+package = false
