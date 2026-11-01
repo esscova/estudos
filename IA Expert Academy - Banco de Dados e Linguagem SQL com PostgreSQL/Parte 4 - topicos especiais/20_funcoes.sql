@@ -20,14 +20,14 @@ from pedido;
 select
 	valor,
 	formata_moeda(valor)
-from produto
+from produto;
 
  -- 20.2.1. Crie a função `get_nome_by_id`, 
  -- que recebe o ID de um cliente (parâmetro com nome diferente do campo da tabela)
  -- e retorna o nome do cliente, com até 50 caracteres. 
  -- A função deve guardar o nome encontrado em uma variável antes de devolvê-lo.
 
-create or replace function get_name_by_id (idx int) returns varchar (50) language plpgsql as
+create or replace function get_nome_by_id (idx int) returns varchar (50) language plpgsql as
 $$
 declare r varchar(50);
 begin
@@ -42,7 +42,7 @@ select
 	data_pedido, 
 	valor,
 	idcliente,
-	get_name_by_id(idcliente) 
+	get_nome_by_id(idcliente) 
 from pedido;
 
 -- 20.3. Crie uma função que receba como parâmetro o ID do pedido 

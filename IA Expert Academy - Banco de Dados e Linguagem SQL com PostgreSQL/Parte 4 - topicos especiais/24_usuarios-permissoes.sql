@@ -1,6 +1,6 @@
 /*
 24. Usuários e permissões
-Pré-requisito: views cliente_dados, dados_pedido e produto_fornecedor criadas
+Pré-requisito: views vw_cliente_dados, vw_dados_pedido e vw_produto_fornecedor criadas
 (exercício 23.5), pois as permissões das views são concedidas aqui.
 Senhas fracas abaixo servem somente para estudo.
 */
@@ -31,7 +31,7 @@ grant all on all sequences in schema public to gerente;
 
 -- 24.1.4. Permissões do estagiario: somente consulta nas duas views
 -- A view é executada com as permissões do seu dono, então o estagiário não precisa de acesso às tabelas
-grant select on cliente_dados, dados_pedido to estagiario;
+grant select on vw_cliente_dados, vw_dados_pedido to estagiario;
 
 -- 24.1.5. Usuários associados aos papéis
 create role maria login password '123' in role gerente;
@@ -45,7 +45,7 @@ set role maria;
 select * from cliente;                                   -- ok
 insert into cliente (nome) values ('Teste permissão');   -- ok
 delete from cliente where nome = 'Teste permissão';      -- ok
-select * from cliente_dados;                             -- erro esperado: permission denied for view cliente_dados
+select * from vw_cliente_dados;                             -- erro esperado: permission denied for view vw_cliente_dados
 reset role;
 */
 
@@ -56,9 +56,9 @@ set role pedro;
 select * from cliente;                       -- erro esperado: permission denied for table cliente
 select * from bairro;                        -- erro esperado: permission denied for table bairro
 insert into bairro (nome) values ('Teste');  -- erro esperado: permission denied for table bairro
-select * from cliente_dados;                 -- ok
-select * from dados_pedido;                  -- ok
-select * from produto_fornecedor;            -- erro esperado: permission denied for view produto_fornecedor
+select * from vw_cliente_dados;                 -- ok
+select * from vw_dados_pedido;                  -- ok
+select * from vw_produto_fornecedor;            -- erro esperado: permission denied for view vw_produto_fornecedor
 reset role;
 */
 
@@ -110,4 +110,4 @@ reset role;
 -- o delete em pedido aciona a trigger do exercício 22 e deixa uma linha em pedidos_apagados
 -- delete from pedido_produto where idpedido = <id do pedido de teste>;
 -- delete from pedido where idpedido = <id do pedido de teste>;
-*/
+*/

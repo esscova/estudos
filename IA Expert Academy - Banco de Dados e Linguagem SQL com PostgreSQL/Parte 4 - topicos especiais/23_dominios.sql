@@ -36,8 +36,8 @@ create domain float_longo as numeric(15,2);
 
 -- 23.2.1. e 23.2.2.
 -- Sem o drop, o banco recusa com "cannot alter type of a column used by a view or rule",
--- porque cliente_dados usa bairro.nome
-drop view if exists cliente_dados;
+-- porque vw_cliente_dados usa bairro.nome
+drop view if exists vw_cliente_dados;
 
 alter table bairro alter column nome type nome_medio;
 
@@ -65,12 +65,12 @@ alterada bloquearia o alter table. Todas são recriadas no item 23.5.
 (if exists evita erro caso alguma já tenha sido removida)
 */
 drop view if exists cliente_profissao;
-drop view if exists cliente_dados;
-drop view if exists municipio_uf;
-drop view if exists produto_fornecedor;
-drop view if exists transportadora_uf;
-drop view if exists dados_pedido;
-drop view if exists produto_pedido;
+drop view if exists vw_cliente_dados;
+drop view if exists vw_municipio_uf;
+drop view if exists vw_produto_fornecedor;
+drop view if exists vw_transportadora_uf;
+drop view if exists vw_dados_pedido;
+drop view if exists vw_produto_pedido;
 
 -- 23.4.1. bairro_auditoria
 alter table bairro_auditoria alter column idbairro type idmedio;
@@ -133,7 +133,7 @@ alter table pedidos_apagados alter column idtransportadora type idmedio;
 alter table pedidos_apagados alter column idvendedor type idmedio;
 alter table pedidos_apagados alter column data_pedido type data;
 alter table pedidos_apagados alter column valor type moeda;
-alter table pedidos_apagados alter column data_apagado type data_hora;
+alter table pedidos_apagados alter column data_exclusao type data_hora;
 
 -- 23.4.10. produto
 alter table produto alter column idfornecedor type idmedio;
@@ -186,8 +186,8 @@ from
 left outer join
 	profissao prf on cln.idprofissao = prf.idprofissao;
 
--- 16.1. cliente_dados
-create view cliente_dados as
+-- 16.1. vw_cliente_dados
+create view vw_cliente_dados as
 select
 	cln.nome as cliente,
 	prf.nome as profissao,
@@ -222,8 +222,8 @@ left outer join
 left outer join
 	bairro brr on cln.idbairro = brr.idbairro;
 
--- 16.2. municipio_uf
-create view municipio_uf as
+-- 16.2. vw_municipio_uf
+create view vw_municipio_uf as
 select
 	mnc.nome as municipio,
 	uf.nome as unidade_federacao,
@@ -233,8 +233,8 @@ from
 left outer join
 	uf on mnc.iduf = uf.iduf;
 
--- 16.3. produto_fornecedor
-create view produto_fornecedor as
+-- 16.3. vw_produto_fornecedor
+create view vw_produto_fornecedor as
 select
 	prd.nome as produto,
 	prd.valor,
@@ -244,8 +244,8 @@ from
 left outer join
 	fornecedor frn on prd.idfornecedor = frn.idfornecedor;
 
--- 16.4. transportadora_uf
-create view transportadora_uf as
+-- 16.4. vw_transportadora_uf
+create view vw_transportadora_uf as
 select
 	trn.nome as transportadora,
 	trn.logradouro,
@@ -259,8 +259,8 @@ left outer join
 left outer join
 	uf on mnc.iduf = uf.iduf;
 
--- 16.5. dados_pedido
-create view dados_pedido as
+-- 16.5. vw_dados_pedido
+create view vw_dados_pedido as
 select
 	pdd.data_pedido,
 	pdd.valor,
@@ -276,8 +276,8 @@ left outer join
 left outer join
 	vendedor vnd on pdd.idvendedor = vnd.idvendedor;
 
--- 16.6. produto_pedido
-create view produto_pedido as
+-- 16.6. vw_produto_pedido
+create view vw_produto_pedido as
 select
 	prd.nome as produto,
 	pdp.quantidade,
@@ -290,9 +290,9 @@ left outer join
 
 -- Conferência das views
 select * from cliente_profissao;
-select * from cliente_dados;
-select * from municipio_uf;
-select * from produto_fornecedor;
-select * from transportadora_uf;
-select * from dados_pedido;
-select * from produto_pedido;
+select * from vw_cliente_dados;
+select * from vw_municipio_uf;
+select * from vw_produto_fornecedor;
+select * from vw_transportadora_uf;
+select * from vw_dados_pedido;
+select * from vw_produto_pedido;
