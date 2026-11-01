@@ -4,8 +4,6 @@ Notas de estudo referentes ao curso [Banco de Dados e Linguagem SQL com PostgreS
 
 Avaliação prática do curso: um novo estudo de caso, independente do banco `pedido`, que parte da criação do banco `biblioteca` e percorre todo o conteúdo visto (criação de tabelas, inserção, índices, consultas simples, agrupamentos, joins, comandos diversos, subconsultas e views). A numeração dos exercícios segue a do professor. Cada exercício é documentado como comentário dentro do arquivo `.sql` correspondente, com o enunciado resumido antes do código.
 
-Ambiente utilizado: `Banco de Dados/ambientes/postgres/`.
-
 ## Scripts
 
 | Exercício | Arquivo | Tema |

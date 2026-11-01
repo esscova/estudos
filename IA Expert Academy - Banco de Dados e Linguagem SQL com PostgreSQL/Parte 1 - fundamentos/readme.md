@@ -4,7 +4,6 @@ Notas de estudo referentes ao curso [Banco de Dados e Linguagem SQL com PostgreS
 
 Os scripts são organizados por tema, seguindo a ordem das aulas. Cada exercício é documentado como comentário dentro do arquivo `.sql` correspondente, com o enunciado resumido antes do código.
 
-Ambiente utilizado: `Banco de Dados/ambientes/postgres/`.
 
 ## Scripts
 

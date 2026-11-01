@@ -2,9 +2,8 @@
 
 Notas de estudo referentes ao curso [Banco de Dados e Linguagem SQL com PostgreSQL](https://iaexpert.academy/cursos-online-assinatura/banco-de-dados-sql-postgresql/), de Jones Granatyr (IAExpert Academy).
 
-Continuação da [parte 1](../Parte%201%20-%20fundamentos/readme.md), com a numeração dos exercícios mantida. Os scripts seguem a ordem das aulas e usam o mesmo estudo de caso `pedido`. Cada exercício é documentado como comentário dentro do arquivo `.sql` correspondente, com o enunciado resumido antes do código.
+Continuação da parte 1, com a numeração dos exercícios mantida. Os scripts seguem a ordem das aulas e usam o mesmo estudo de caso `pedido`. Cada exercício é documentado como comentário dentro do arquivo `.sql` correspondente, com o enunciado resumido antes do código.
 
-Ambiente utilizado: `Banco de Dados/ambientes/postgres/`.
 
 ## Scripts
 
