@@ -24,3 +24,22 @@ Estruturas de Dados: Trabalhe com vetores, matrizes e structs para organizar inf
 Programação Orientada a Objetos (POO): Mergulhe no paradigma moderno: Classes, Objetos, Encapsulamento, Construtores, Destrutores, Herança e o ponteiro this. Entenda a teoria e a pratique.
 
 Centenas de Exercícios: Fixe cada conceito com exercícios práticos e códigos totalmente comentados em cada passo, garantindo seu aprendizado.
+
+## SEÇÃO 01 - Primeira lista de Exercícios
+01) Desenvolva um programa que escreve na tela a frase: `Vou aprender a programar na
+Linguagem C++`
+02) Altere o programa do exercício 01) para que cada palavra da frase Vou aprender a 
+programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
+    ```
+    Vou
+    aprender
+    a
+    programar
+    na
+    Linguagem C++
+    ```
+    Obs: 
+    - Use primeiramente comando std::endl para quebra de linha(pular uma linha – ENTER)
+    - Depois substitua o comando std::endl pelo caractere de escape nova linha \n – New Line
+
+03) Modifique a cor da fonte exibida no terminal de saída para uma cor de sua preferência, utilizando os recursos ou comandos suportados pelo seu sistema operacional (Windows ou Linux).
