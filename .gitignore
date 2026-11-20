@@ -1,6 +1,8 @@
 # Created by https://www.toptal.com/developers/gitignore/api/python
 # Edit at https://www.toptal.com/developers/gitignore?templates=python
 
+.vscode/
+
 ### Python ###
 # Byte-compiled / optimized / DLL files
 __pycache__/
@@ -213,3 +215,6 @@ pyrightconfig.json
 *.exe
 *.out
 *.app
+
+# exec gerados por exercicios
+**/main
