@@ -43,3 +43,52 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
     - Depois substitua o comando std::endl pelo caractere de escape nova linha \n – New Line
 
 03) Modifique a cor da fonte exibida no terminal de saída para uma cor de sua preferência, utilizando os recursos ou comandos suportados pelo seu sistema operacional (Windows ou Linux).
+
+## SEÇÃO 02 - VARIÁVEIS
+### Tema 1: Tipos de variáveis
+
+01) Declare uma variável de cada tipo: `int`, `float`, `double`, `char` e `bool`, todas inicializadas. Para cada uma, exiba o valor, o tamanho em bytes (`sizeof`) e o endereço de memória. Dica: para `char` e `bool`, o endereço precisa do cast `(void *)`, como no exemplo da aula.
+
+02) Atribua a uma variável `bool` os valores `2`, `-5`, `0.0`, `0.1` e `'\0'`. Antes de executar, escreva o resultado esperado para cada um. Depois compare com a saída real e explique as diferenças.
+
+03) Declare um `float` e um `double` com o valor `3.14159265358979323846`. Exiba os dois com `std::setprecision(20)`. Os valores são iguais? Explique.
+
+04) Declare um `float` e um `double` com o valor `0.1`. Exiba os dois com `std::setprecision(20)`. O valor impresso é exatamente `0.1`? Explique por quê.
+
+05) Declare `char c = '3';`. Exiba `c` como caractere e como número (`static_cast<int>(c)`). Explique por que o número não é 3.
+
+06) Atribua `45.99` a uma variável `int` e exiba o resultado. Atribua `'A'` a uma variável `int` e `65` a uma variável `char`, exibindo ambas. Explique o que acontece em cada conversão.
+
+07) Declare variáveis dos tipos `short`, `int`, `long`, `long long` e `unsigned int`. Exiba o `sizeof` de cada uma e compare com o `int`.
+
+### Tema 2: Criando e modificando variáveis
+
+08) Declare e inicialize variáveis com dados seus: idade (`int`), altura em metros (`float`), inicial do nome (`char`) e se é maior de idade (`bool`). Exiba cada uma com um rótulo.
+
+09) Declare uma variável `int` sem valor inicial, atribua um valor, exiba, atribua outro valor e exiba de novo. O que acontece com o valor antigo?
+
+10) Declare `int a = 10;` e `int b = 25;`. Troque os valores entre elas usando uma terceira variável. Exiba os valores antes e depois da troca.
+
+11) Declare uma variável `int` sem inicializar e exiba seu valor. Depois inicialize com `{}` e exiba novamente. O que você observou na primeira exibição?
+
+12) Teste `int x{3.5};` e `int y = 3.5;`. Qual compila? Qual a diferença entre inicializar com `{}` e com `=`?
+
+### Tema 3: Tabela Unicode
+
+13) Usando `std::wcout` e escapes Unicode, exiba `á`, `ç`, `ã`, `ê` e `€`. Encontre os códigos na tabela do [symbl.cc](https://symbl.cc/pt/).
+
+14) Declare `char c = 'ç';` e `wchar_t wc = L'ç';`. Exiba o `sizeof` de cada um e o resultado de `std::cout << c` e `std::wcout << wc`. Explique o que acontece com o `char`.
+
+15) Escolha três símbolos na tabela do symbl.cc e guarde cada um em uma variável `wchar_t`. Exiba as três variáveis.
+
+### Tema 4: Constantes
+
+16) Declare `const int NUM_VIDAS = 10;` e exiba o valor. Tente alterá-lo depois da declaração, leia a mensagem de erro do compilador e explique por que a alteração é impedida.
+
+17) Declare `const int NUM_VIDAS = 10;` e `int TotalDeVidas;`. Atribua `NUM_VIDAS` a `TotalDeVidas`, depois altere `TotalDeVidas` para outro valor e exiba os dois. Qual dos dois pode mudar?
+
+18) Declare constantes dos tipos `double`, `char` e `bool`. Exiba o valor, o tamanho e o endereço de cada uma. Tente alterar cada uma e observe os erros.
+
+### Desafio final
+
+19) Crie a ficha de um equipamento com `const char CATEGORIA = 'A';`, `int NumComputadores = 25;`, `float Memoria = 8.0f;` (em GB), `double Custo = 3499.90;` e `bool bFuncionando = true;`. Exiba cada variável com rótulo, tamanho em bytes e endereço de memória. Use `std::setprecision` para o custo.
