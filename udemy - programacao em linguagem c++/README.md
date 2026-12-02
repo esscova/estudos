@@ -92,3 +92,47 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
 ### Desafio final
 
 19) Crie a ficha de um equipamento com `const char CATEGORIA = 'A';`, `int NumComputadores = 25;`, `float Memoria = 8.0f;` (em GB), `double Custo = 3499.90;` e `bool bFuncionando = true;`. Exiba cada variável com rótulo, tamanho em bytes e endereço de memória. Use `std::setprecision` para o custo.
+
+## SEÇÃO 03 - ENTRADA DE DADOS E OPERADORES
+
+### Tema 1: Entrada de dados com std::cin
+
+01) Desenvolva um programa que pede dois números inteiros ao usuário, lê cada um com `std::cin` e exibe os dois na tela.
+
+02) Desenvolva um programa que lê quatro números inteiros em uma única linha, com `std::cin >> Num1 >> Num2 >> Num3 >> Num4;`, e exibe a soma deles.
+
+### Tema 2: Operadores aritméticos
+
+03) Desenvolva um programa que lê dois números inteiros e exibe o resultado de soma, subtração, multiplicação e resto da divisão (`%`).
+
+04) Desenvolva um programa que lê dois números reais (`float`) e exibe o resultado da divisão. Depois, faça o mesmo com dois números inteiros e compare os dois resultados.
+
+### Tema 3: Cálculo de média
+
+05) Desenvolva um programa que lê três números reais (`float`) e exibe a média deles.
+
+06) Altere o programa do exercício 05 para usar números inteiros (`int`) e compare o resultado com o do exercício anterior, usando os mesmos valores.
+
+### Tema 4: Operadores relacionais
+
+07) Desenvolva um programa que lê dois números inteiros e exibe o resultado de cada um dos operadores `==`, `!=`, `>`, `<`, `>=` e `<=`, na mesma ordem.
+
+08) Repita o exercício 07 com dois números iguais. Explique quais resultados mudaram.
+
+### Tema 5: Operadores lógicos
+
+09) Desenvolva um programa que lê um número real e exibe o resultado de `((Numero > 100) && (Numero != 0))` e de `((Numero == 100) || (Numero > 200)) && (Numero < 1000)`.
+
+10) Execute o programa do exercício 09 com os valores `0`, `100`, `150` e `1000`. Para cada valor, escreva o resultado esperado antes de executar e compare com a saída.
+
+### Tema 6: Formatação com printf
+
+11) Desenvolva um programa que declara um `int`, um `float`, um `char` e uma `std::string`, e exibe os quatro com `std::printf`, usando `%d`, `%.2f`, `%c` e `%s`.
+
+12) Altere o programa do exercício 11 para mostrar o `float` com `%.4f` e depois com `%.0f`. Explique o que mudou.
+
+### Tema 7: Incremento e decremento
+
+13) Desenvolva um programa com `int Num1{10}` e `int Num2{20}`. Antes de executar, escreva o valor de cada variável após as instruções `Num1 = Num2++;` e `Num1 = ++Num2;`. Depois, execute e confira.
+
+14) Explique a diferença entre `x++` e `++x` usando o exemplo da aula 8: `Num1 = ++Num2 + Num1++;`.
