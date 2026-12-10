@@ -15,7 +15,7 @@ A trilha de Pandas foi desenvolvida para ensinar análise de dados utilizando Py
 -   Utilizar IA para acelerar o trabalho sem depender dela para pensar.
 
 ## GUIA DE EXERCÍCIOS
-- [Material com Exercícios](guia_exercicios_pandas.md)
+- [Material com Exercícios](./docs/guia_exercicios_pandas.md)
 
 ## MODULO 1 - Primeiros passos com pandas 
 
