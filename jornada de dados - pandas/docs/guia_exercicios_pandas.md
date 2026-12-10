@@ -30,11 +30,15 @@ Responda com suas palavras (sem código):
 1. Por que este dataset (80 mil linhas) justifica usar Pandas em vez de abrir o CSV no Excel?
 2. Dê um exemplo de análise sobre este arquivo em que o Pandas *não* seria a melhor ferramenta (ex.: visualizar um gráfico final para apresentação, ou consultar um banco com milhões de registros em tempo real). Justifique.
 
+> *O Pandas carrega o dataset inteiro na memória RAM, o que torna filtros, agregações e ordenações rápidas e reproduzíveis em 80 mil linhas. Em cenários com poucos registros, o Excel é mais simples e direto; Agora quando o arquivo não cabe na memória, o Pandas se torna limitado, e ferramentas como SQL, Polars ou Spark passam a ser mais adequadas.*
+
 **Exercício 1.2 – Classificação**
 Para cada tarefa, diga se você usaria Pandas, Excel ou SQL, e por quê:
 - a) Calcular o desconto médio por categoria de produto.
 - b) Enviar uma planilha de preços atual para um gestor que não usa código.
 - c) Cruzar esta tabela com uma tabela de estoque armazenada em um banco de dados corporativo.
+
+> *Um desconto médio, dependendo do volume de dados, o Excel pode suprir, entretanto se o dataset já estiver em um pipeline Python, o Pandas automatiza o cálculo rapidamente; enviar uma planilha para que não tem uso de códigos certamente Excel; quando estamos em banco de dados e junções de tabelas usaremos a linguagem de consulta SQL.*
 
 ---
 
@@ -45,6 +49,15 @@ Para cada tarefa, diga se você usaria Pandas, Excel ou SQL, e por quê:
 2. Coloque o CSV dentro de `data/`.
 3. Inicialize o projeto com `uv init` e adicione o pandas com `uv add pandas`.
 
+```powershell
+mkdir analise_apple
+cd analise_apple
+mkdir data, notebooks
+mv ..\apple.csv data\apple.csv
+uv init
+uv add pandas
+```
+
 **Exercício 2.2 – Primeiro notebook**
 Em um notebook novo, execute:
 ```python
@@ -52,6 +65,8 @@ import pandas as pd
 print(pd.__version__)
 ```
 Explique em uma frase o que o `as pd` faz.
+
+> *O `as pd` define um apelido (alias) curto para o módulo `pandas`, facilitando e agilizando a escrita do código ao referenciar suas funções.* 
 
 **Exercício 2.3 – Checklist de sanidade**
 Confirme que o ambiente funciona: o notebook roda do início ao fim sem erro, o kernel selecionado é o do ambiente do projeto e o arquivo CSV está no caminho certo.
