@@ -1,9 +1,13 @@
 """
 ESTRUTURAS CONDICIONAIS
-EXERCICIO 01 
+EX.01
 """
-
-num = int( input("Digite um número inteiro: ").strip() )
-if not num:
-    raise ValueError("Digite um número válido.")
-if num: ...
+try:
+    num = int(input("Digite um número inteiro: "))
+except ValueError:
+    print("O valor deve ser um número inteiro.")
+else:
+    if num >= 0:
+        print("Número positivo")
+    else:
+        print("Número negativo")
