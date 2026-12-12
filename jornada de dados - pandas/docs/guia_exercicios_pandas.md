@@ -77,7 +77,12 @@ Confirme que o ambiente funciona: o notebook roda do início ao fim sem erro, o 
 
 **Exercício 3.1 – Importação**
 1. Importe o CSV usando o link (`pd.read_csv(url)`) e depois usando o arquivo local. Os dois resultados são iguais? Como verificar?
+
+    > *Os dois resultados são iguais, pois o arquivo local é uma cópia do arquivo do link. A verificação rápida é `df1.equals(df2)`, que retorna `True` ou `False`: ela compara índices, colunas, valores e tipos, e considera `NaN` na mesma posição como iguais. Atenção: o `equals` é rígido com tipos (um `int64` contra um `float64` com o mesmo número retorna `False`); para comparar floats com tolerância, usa-se `pd.testing.assert_frame_equal(df1, df2, check_exact=False)`. Se os DataFrames tivessem os mesmos rótulos de índice e colunas, mas valores diferentes, seria possível localizar as diferenças com `df1.compare(df2)`, que retorna lado a lado (`self` e `other`) apenas as células que mudaram. Se os rótulos não forem idênticos, o `compare` levanta `ValueError`.*
+
 2. Quantas linhas e colunas tem o DataFrame? Use `.shape`.
+
+    > *`df.shape` retorna a tupla `(80000, 14)`, ou seja, 80.000 linhas (registros) e 14 colunas (atributos).*
 
 **Exercício 3.2 – DataFrame ou Series?**
 Sem executar, preveja o tipo de cada expressão. Depois confirme com `type()`:
@@ -89,9 +94,18 @@ df["Rating"].mean()
 ```
 Explique com suas palavras a diferença entre DataFrame e Series.
 
+> *Previsões: `df` é um DataFrame; `df["Model_Name"]` é uma Series (colchetes simples retornam uma coluna); `df[["Platform", "Rating"]]` é um DataFrame (colchetes duplos, com uma lista de colunas, mantêm a estrutura de tabela); `df["Rating"].mean()` é um escalar (`numpy.float64`), pois a agregação reduz a Series a um único valor. Confirmação com `type()`.*
+
+> *Diferença: um DataFrame é uma estrutura bidimensional rotulada (linhas com índice e colunas com nomes), que pode ter tipos diferentes em cada coluna, como uma tabela. Uma Series é uma estrutura unidimensional rotulada (valores com índice) de um único tipo, equivalente a uma coluna. Um DataFrame é um conjunto de Series que compartilham o mesmo índice.*
+
 **Exercício 3.3 – Parâmetros da leitura**
 1. Leia o arquivo apenas com as colunas `Date`, `Model_Name`, `Current_Price_USD` (use `usecols`).
+
+    > *Com `usecols=["Date", "Model_Name", "Current_Price_USD"]` retorna um DataFrame de shape `(80000, 3)`, carregando só as colunas necessárias (economiza memória e tempo).*
+
 2. Leia o arquivo de novo, sem alterar nada, e descubra quantos valores de `Sale_Event` viraram `NaN`. Em seguida, leia novamente com `keep_default_na=False` e compare. O que mudou?
+
+    > *Com a leitura padrão, `Sale_Event` carrega 73.351 valores ausentes (`NaN`), pois o Pandas interpreta o texto `None` do CSV como valor nulo (assim como `NA`, `NaN`, `null` e células vazias). Com `keep_default_na=False`, esses valores não são convertidos: `Sale_Event` fica com 0 `NaN` e os 73.351 registros aparecem como a string `"None"`, o que eleva os valores distintos de 4 para 5. Nesse dataset, `None` significa "sem evento de venda", e não "dado faltante". O parâmetro afeta todas as colunas da leitura, não só `Sale_Event`.*
 
 ---
 
