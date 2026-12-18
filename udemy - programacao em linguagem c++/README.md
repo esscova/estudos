@@ -3,29 +3,14 @@
 Exercícios do curso [Aprendendo programação básica e avançada com linguagem C++](https://www.udemy.com/course/cmaismaisbasico), ministrada pelo professor [Marcos Pacheco](https://linkedin.com/in/professor-marcos-pacheco/).
 
 ## Descrição
-A Jornada Definitiva: Entenda a Fundo Cada Conceito com Centenas de Exercícios e Suporte Direto do Instrutor.
+Curso completo de C++, desenvolvido para ensinar desde os fundamentos até conceitos avançados, com explicações detalhadas, centenas de exercícios práticos e suporte direto do instrutor. Abrange configuração do ambiente de desenvolvimento, compilação, variáveis, tipos de dados, operadores, estruturas condicionais e de repetição, funções, bibliotecas, ponteiros, referências, gerenciamento de memória, estruturas de dados e Programação Orientada a Objetos (POO), incluindo classes, objetos, encapsulamento, construtores, destrutores e herança. O objetivo é construir uma base sólida em C++ e desenvolver o raciocínio lógico e a capacidade de programar com autonomia.
 
-Chega de tutoriais que apenas mostram código sem explicar o "porquê". Este curso é um método completo projetado para quem quer realmente entender C++, desde a instalação da IDE até os conceitos mais avançados de Orientação a Objetos e Ponteiros. Aqui, cada linha de código é explicada, cada conceito é desmistificado e você terá suporte direto para tirar todas as suas dúvidas.
+## Exercícios
 
-CONSTRUA UMA BASE SÓLIDA E INQUEBRÁVEL. Este é o curso que te ensina a pensar como programador.
+<details>
 
-O QUE VOCÊ VAI DOMINAR:
+<summary> SEÇÃO 01 - Primeira lista de Exercícios</summary>
 
-Configuração Profissional: Instale e configure o Visual Studio corretamente e entenda cada etapa do processo de build (compilação, linkedição) que gera um executável.
-
-Fundamentos Robustos: Aprenda de verdade o que são variáveis, tipos de dados, operadores e estruturas de controle (if, switch, loops for/while) com explicações profundas.
-
-Funções & Organização: Domine a criação de funções, protótipos, bibliotecas próprias (.h e .cpp) e os conceitos de passagem por valor e por referência.
-
-Os Temidos Ponteiros... Desmistificados! Entenda finalmente ponteiros, referências, alocação de memória (Stack vs Heap) e como usá-los com confiança, sem medo.
-
-Estruturas de Dados: Trabalhe com vetores, matrizes e structs para organizar informações de forma eficiente.
-
-Programação Orientada a Objetos (POO): Mergulhe no paradigma moderno: Classes, Objetos, Encapsulamento, Construtores, Destrutores, Herança e o ponteiro this. Entenda a teoria e a pratique.
-
-Centenas de Exercícios: Fixe cada conceito com exercícios práticos e códigos totalmente comentados em cada passo, garantindo seu aprendizado.
-
-## SEÇÃO 01 - Primeira lista de Exercícios
 01) Desenvolva um programa que escreve na tela a frase: `Vou aprender a programar na
 Linguagem C++`
 02) Altere o programa do exercício 01) para que cada palavra da frase Vou aprender a 
@@ -44,7 +29,12 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
 
 03) Modifique a cor da fonte exibida no terminal de saída para uma cor de sua preferência, utilizando os recursos ou comandos suportados pelo seu sistema operacional (Windows ou Linux).
 
-## SEÇÃO 02 - VARIÁVEIS
+</details>
+
+<details>
+
+<summary>SEÇÃO 02 - VARIÁVEIS</summary>
+
 ### Tema 1: Tipos de variáveis
 
 01) Declare uma variável de cada tipo: `int`, `float`, `double`, `char` e `bool`, todas inicializadas. Para cada uma, exiba o valor, o tamanho em bytes (`sizeof`) e o endereço de memória. Dica: para `char` e `bool`, o endereço precisa do cast `(void *)`, como no exemplo da aula.
@@ -93,7 +83,11 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
 
 19) Crie a ficha de um equipamento com `const char CATEGORIA = 'A';`, `int NumComputadores = 25;`, `float Memoria = 8.0f;` (em GB), `double Custo = 3499.90;` e `bool bFuncionando = true;`. Exiba cada variável com rótulo, tamanho em bytes e endereço de memória. Use `std::setprecision` para o custo.
 
-## SEÇÃO 03 - ENTRADA DE DADOS E OPERADORES
+</details>
+
+<details>
+
+<summary> SEÇÃO 03 - ENTRADA DE DADOS E OPERADORES </summary>
 
 ### Tema 1: Entrada de dados com std::cin
 
@@ -136,3 +130,34 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
 13) Desenvolva um programa com `int Num1{10}` e `int Num2{20}`. Antes de executar, escreva o valor de cada variável após as instruções `Num1 = Num2++;` e `Num1 = ++Num2;`. Depois, execute e confira.
 
 14) Explique a diferença entre `x++` e `++x` usando o exemplo da aula 8: `Num1 = ++Num2 + Num1++;`.
+
+</details>
+
+<details>
+
+<summary> SEÇÃO 04 - ESTRUTURAS CONDICIONAIS </summary>
+
+### Tema 1: Estrutura switch / case
+
+01) Desenvolva um programa que solicita ao usuário uma letra correspondente a uma operação de atendimento: `A` (comercial), `F` (financeiro), `S` (suporte técnico) ou `C` (cancelamento). Utilize `switch` para identificar a opção e exibir a descrição correspondente. Caso a letra seja inválida, exiba uma mensagem apropriada.
+
+02) Desenvolva um programa que solicita ao usuário um número inteiro de 1 a 5, representando os dias úteis da semana. Utilize `switch` para exibir o dia correspondente. Caso o número esteja fora do intervalo, exiba uma mensagem de opção inválida.
+
+03) Desenvolva uma calculadora simples que lê dois números reais e uma operação matemática (`+`, `-`, `*` ou `/`). Utilize `switch` para identificar a operação e exibir o resultado. Verifique também se o usuário tentou realizar uma divisão por zero.
+
+### Tema 2: Operador ternário
+
+04) Desenvolva um programa que solicita ao usuário uma nota de 0 a 10 e utiliza o operador ternário (`? :`) para verificar a situação do aluno: aprovado (nota maior ou igual a 7) ou reprovado (nota menor que 7). Exiba a nota e a situação do aluno.
+
+### Tema 3: Estrutura if / else
+
+05) Desenvolva um programa que simula um sistema simples de autenticação. Declare uma variável `std::string` contendo uma senha previamente definida, solicite ao usuário que informe a senha e compare os dois valores. Caso sejam iguais, exiba "Acesso permitido!". Caso contrário, exiba "Acesso negado!".
+
+06) Desenvolva um programa que simula a decisão de realizar uma viagem, utilizando três variáveis booleanas (`bool`): `bTemDinheiro`, `bCarroPronto` e `bTemTempo`. Utilize `if`, `else if`, `else` e operadores lógicos para avaliar as seguintes condições:
+
+    - Se houver dinheiro, carro pronto e tempo disponível, exiba "Viagem confirmada!".
+    - Se não houver dinheiro, exiba "Viagem cancelada: dinheiro insuficiente!".
+    - Se houver dinheiro, mas o carro não estiver pronto, exiba "Viagem adiada: carro indisponível!".
+    - Se houver dinheiro e carro pronto, mas não houver tempo, exiba "Viagem adiada: tempo insuficiente!".
+
+</details>
