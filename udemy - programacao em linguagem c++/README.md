@@ -161,3 +161,47 @@ programar na Linguagem C++ apareça em linhas diferentes da seguinte forma:
     - Se houver dinheiro e carro pronto, mas não houver tempo, exiba "Viagem adiada: tempo insuficiente!".
 
 </details>
+
+<details>
+
+<summary> SEÇÃO 05 - ESTRUTURAS DE REPETIÇÃO</summary>
+
+### Comando while
+
+**01\) Contagem de 0 a 10**
+
+Desenvolva um programa em C++ que utilize a estrutura de repetição `while` para exibir todos os números inteiros de 0 até 10, incluindo os dois extremos. Os números devem ser apresentados em sequência crescente.
+
+**02\) Contagem de 0 a 50**
+
+Desenvolva um programa em C++ que utilize a estrutura de repetição `while` para percorrer e exibir todos os números inteiros de 0 até 50, incluindo os dois extremos. A contagem deve ser realizada em ordem crescente.
+
+**03\) Números pares de 0 a 50**
+
+Desenvolva um programa em C++ que utilize a estrutura de repetição `while` para percorrer os números inteiros de 0 até 50 e exibir somente aqueles que são pares.
+
+**04\) Números ímpares de 0 a 50**
+
+Desenvolva um programa em C++ que utilize a estrutura de repetição `while` para percorrer os números inteiros de 0 até 50 e exibir somente aqueles que são ímpares.
+
+### Comando do-while
+
+**05\) Menu de compra de ingressos de cinema**
+
+Desenvolva um programa em C++ que apresente um menu interativo para a compra de ingressos de cinema. O menu deverá disponibilizar três opções:
+
+- Opção 1: Comprar ingresso de meia-entrada.
+- Opção 2: Comprar ingresso de inteira.
+- Opção 3: Sair do menu.
+
+Após a escolha do usuário, o programa deverá apresentar uma mensagem correspondente à opção selecionada. Caso seja informada uma opção diferente das disponíveis, deverá exibir uma mensagem indicando que a escolha é inválida.
+
+Utilize a estrutura de repetição `do-while` para manter o menu em execução enquanto o usuário não selecionar a opção 3.
+
+### Comando for
+
+**06\) Soma dos números de 1 a 100**
+
+Desenvolva um programa em C++ que utilize a estrutura de repetição `for` para percorrer todos os números inteiros de 1 até 100. Durante a execução, o programa deverá acumular a soma de todos os números e, ao final, apresentar o resultado.
+
+</details>
