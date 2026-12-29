@@ -92,7 +92,9 @@ Ao final do cálculo, perguntar ao usuário se deseja continuar o programa fazen
 * O somatório de todos os elementos da matriz.
 
 
-3. Ler duas matrizes `A` e `B` com dimensão $3 \times 3$. Criar uma nova matriz `C` de mesma dimensão que seja a soma de `A + B`. No final, imprimir a matriz `C`.## 6. Funções Simples
+3. Ler duas matrizes `A` e `B` com dimensão $3 \times 3$. Criar uma nova matriz `C` de mesma dimensão que seja a soma de `A + B`. No final, imprimir a matriz `C`.
+
+## 6. Funções Simples
 
 1. Criar uma função que imprima na tela a palavra *"Programação"* 10 vezes.
 2. Ler uma temperatura em graus Celsius e apresentá-la convertida em graus Fahrenheit. Utilize a fórmula de conversão:
